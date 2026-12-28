@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>民族國小家長會｜1 月活動與例會報名表</title>
+  <style>
+    :root {
+      --bg: #faf8f4;
+      --card: #ffffff;
+      --primary: #2e6f5e;
+      --primary-dark: #235548;
+      --primary-soft: #eaf4f0;
+      --accent: #d97706;
+      --accent-soft: #fef5e7;
+      --danger: #b91c1c;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e7e5e0;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 48px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #2e6f5e 0%, #3d8b76 100%);
+      color: #fff;
+      padding: 32px 20px 36px;
+      text-align: center;
+      border-bottom-left-radius: 28px;
+      border-bottom-right-radius: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .hero h1 { font-size: 24px; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .hero p { font-size: 15px; opacity: 0.92; max-width: 440px; margin: 0 auto; }
+
+    .container { max-width: 560px; margin: 0 auto; padding: 0 16px; }
+
+    form { margin-top: -20px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.025);
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    .card-sub { font-size: 14px; color: var(--muted); margin-bottom: 14px; }
+    .req { color: var(--accent); font-size: 13px; font-weight: 700; margin-left: 4px; }
+
+    .text-input {
+      width: 100%;
+      font-family: inherit;
+      font-size: 16px;
+      padding: 13px 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #fafaf8;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .text-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(46, 111, 94, 0.15); background: #fff; }
+
+    .options { display: flex; flex-direction: column; gap: 10px; }
+
+    .option {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      background: #fafaf8;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .option input { position: absolute; opacity: 0; pointer-events: none; }
+
+    .option .dot {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      margin-top: 3px;
+      border-radius: 50%;
+      border: 2px solid #c9c6bf;
+      background: #fff;
+      position: relative;
+    }
+
+    .option input:checked ~ .dot { border-color: var(--primary); }
+    .option input:checked ~ .dot::after {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    .option:has(input:checked) { background: var(--primary-soft); border-color: var(--primary); }
+    .option input:focus-visible ~ .dot { box-shadow: 0 0 0 3px rgba(46, 111, 94, 0.25); }
+
+    .card.invalid { border-color: #e7a3a3; }
+    .error-msg { display: none; color: var(--danger); font-size: 13.5px; margin-top: 8px; font-weight: 600; }
+    .card.invalid .error-msg { display: block; }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 16px;
+      padding: 15px 18px;
+      border-radius: 12px;
+      text-align: center;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(46, 111, 94, 0.25);
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.65; cursor: progress; }
+
+    .spinner {
+      display: none;
+      width: 18px;
+      height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.4);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    .btn.loading .spinner { display: inline-block; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .submit-error {
+      display: none;
+      background: #fdf0f0;
+      border-left: 4px solid var(--danger);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14px;
+      color: var(--danger);
+      margin-bottom: 12px;
+    }
+
+    .success { text-align: center; margin-top: -20px; }
+    .success .check {
+      width: 64px; height: 64px; margin: 0 auto 12px;
+      border-radius: 50%; background: var(--primary-soft); color: var(--primary);
+      font-size: 34px; line-height: 64px; font-weight: 700;
+    }
+    .success h2 { font-size: 20px; color: var(--primary-dark); margin-bottom: 6px; }
+    .success p.lead { font-size: 14.5px; color: var(--muted); margin-bottom: 16px; }
+    .summary { text-align: left; background: #fafaf8; border: 1px solid var(--border); border-radius: 12px; padding: 6px 14px; }
+    .summary div { padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .summary div:last-child { border-bottom: none; }
+    .summary dt { font-size: 13px; color: var(--muted); }
+    .summary dd { font-size: 15px; font-weight: 600; }
+
+    .hidden { display: none !important; }
+
+    footer { text-align: center; font-size: 13px; color: var(--muted); margin-top: 24px; padding: 0 16px; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <span class="badge">民族國小家長會 · 115 學年度</span>
+    <h1>1 月活動與例會報名表</h1>
+    <p>感謝您一直以來對家長會的支持，邀請您回覆以下兩個活動的參加意願。</p>
+  </header>
+
+  <main class="container">
+    <form id="rsvp-form" novalidate>
+      <section class="card" data-field="name">
+        <h2 class="card-title"><label for="name">姓名</label><span class="req">＊必填</span></h2>
+        <p class="card-sub">請填寫您的姓名，方便家長會統計。</p>
+        <input class="text-input" type="text" id="name" name="name" placeholder="請填寫您的姓名" maxlength="40" autocomplete="name" required />
+        <p class="error-msg">請填寫您的姓名</p>
+      </section>
+
+      <section class="card" data-field="dinner_0116">
+        <h2 class="card-title">一、1/16（六）晚上 6:00 典華「會長受贈活動」<span class="req">＊必填</span></h2>
+        <p class="card-sub">會長已認了一桌，誠摯邀請您一起共襄盛舉，請問您能來參加嗎？</p>
+        <div class="options" role="radiogroup">
+          <label class="option"><input type="radio" name="dinner_0116" value="參加" /><span class="dot"></span><span>參加</span></label>
+          <label class="option"><input type="radio" name="dinner_0116" value="不參加" /><span class="dot"></span><span>不參加</span></label>
+        </div>
+        <p class="error-msg">請選擇是否參加 1/16 典華活動</p>
+      </section>
+
+      <section class="card" data-field="meeting_jan">
+        <h2 class="card-title">二、1 月份例行開會時間調查<span class="req">＊必填</span></h2>
+        <p class="card-sub">1 月份例會有以下兩個時間點，請問您方便參加哪一場？</p>
+        <div class="options" role="radiogroup">
+          <label class="option"><input type="radio" name="meeting_jan" value="1/5（二）08:30 校長留任歡樂會結束後例會（11:30 可享用營養午餐）" /><span class="dot"></span><span>1/5（二）08:30 校長留任歡樂會結束後例會（11:30 可享用營養午餐）</span></label>
+          <label class="option"><input type="radio" name="meeting_jan" value="1/6（三）11:00 開會結束後例會（11:30 可邊開會邊享用營養午餐）" /><span class="dot"></span><span>1/6（三）11:00 開會結束後例會（11:30 可邊開會邊享用營養午餐）</span></label>
+          <label class="option"><input type="radio" name="meeting_jan" value="兩天都可以" /><span class="dot"></span><span>兩天都可以</span></label>
+          <label class="option"><input type="radio" name="meeting_jan" value="兩天都不方便" /><span class="dot"></span><span>兩天都不方便</span></label>
+        </div>
+        <p class="error-msg">請選擇您方便參加的例會時間</p>
+      </section>
+
+      <section class="card" data-field="note">
+        <h2 class="card-title"><label for="note">備註（選填）</label></h2>
+        <input class="text-input" type="text" id="note" name="note" placeholder="如有飲食需求或其他說明可填寫於此" maxlength="500" />
+      </section>
+
+      <p class="submit-error" id="submit-error" role="alert"></p>
+      <button class="btn" type="submit" id="submit-btn"><span class="spinner" aria-hidden="true"></span><span class="btn-text">送出報名</span></button>
+    </form>
+
+    <section class="card success hidden" id="success" aria-live="polite">
+      <div class="check">✓</div>
+      <h2>已收到您的回覆，謝謝您！</h2>
+      <p class="lead">以下是您剛剛送出的內容：</p>
+      <dl class="summary">
+        <div><dt>姓名</dt><dd id="s-name"></dd></div>
+        <div><dt>1/16（六）典華「會長受贈活動」</dt><dd id="s-dinner"></dd></div>
+        <div><dt>1 月份例行開會時間</dt><dd id="s-meeting"></dd></div>
+        <div id="s-note-row"><dt>備註</dt><dd id="s-note"></dd></div>
+        <div><dt>送出時間</dt><dd id="s-time"></dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer>
+    <p>臺北市松山區民族國小家長會</p>
+    <p>臺北市松山區民生東路四段 97 巷 7 號｜(02) 2712-4872</p>
+  </footer>
+
+  <script>
+    (function () {
+      var API = "https://minzu-pta-jan-rsvp.iamching0413.workers.dev/api/submit";
+      var form = document.getElementById("rsvp-form");
+      var btn = document.getElementById("submit-btn");
+      var btnText = btn.querySelector(".btn-text");
+      var submitError = document.getElementById("submit-error");
+      var submitting = false;
+      var done = false;
+
+      function card(field) { return form.querySelector('[data-field="' + field + '"]'); }
+      function setInvalid(field, bad) { card(field).classList.toggle("invalid", bad); }
+
+      ["name", "dinner_0116", "meeting_jan"].forEach(function (f) {
+        form.querySelectorAll('[name="' + f + '"]').forEach(function (el) {
+          el.addEventListener("input", function () { setInvalid(f, false); });
+          el.addEventListener("change", function () { setInvalid(f, false); });
+        });
+      });
+
+      form.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        if (submitting || done) return;
+
+        var name = document.getElementById("name").value.trim();
+        var dinnerEl = form.querySelector('input[name="dinner_0116"]:checked');
+        var meetingEl = form.querySelector('input[name="meeting_jan"]:checked');
+        var note = document.getElementById("note").value.trim();
+
+        setInvalid("name", !name);
+        setInvalid("dinner_0116", !dinnerEl);
+        setInvalid("meeting_jan", !meetingEl);
+        var firstBad = form.querySelector(".card.invalid");
+        if (firstBad) {
+          firstBad.scrollIntoView({ behavior: "smooth", block: "center" });
+          return;
+        }
+
+        var payload = { name: name, dinner_0116: dinnerEl.value, meeting_jan: meetingEl.value, note: note };
+        submitting = true;
+        btn.disabled = true;
+        btn.classList.add("loading");
+        btnText.textContent = "送出中…";
+        submitError.style.display = "none";
+
+        try {
+          var res = await fetch(API, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          var data = await res.json().catch(function () { return {}; });
+          if (!res.ok || !data.ok) throw new Error(data.error || "送出失敗");
+
+          done = true;
+          document.getElementById("s-name").textContent = payload.name;
+          document.getElementById("s-dinner").textContent = payload.dinner_0116;
+          document.getElementById("s-meeting").textContent = payload.meeting_jan;
+          document.getElementById("s-note").textContent = payload.note;
+          document.getElementById("s-note-row").classList.toggle("hidden", !payload.note);
+          document.getElementById("s-time").textContent = data.created_at || "";
+          form.classList.add("hidden");
+          var success = document.getElementById("success");
+          success.classList.remove("hidden");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch (err) {
+          submitError.textContent = "很抱歉，送出時發生問題（" + (err && err.message ? err.message : "請檢查網路") + "），請稍後再試一次。";
+          submitError.style.display = "block";
+          submitting = false;
+          btn.disabled = false;
+          btn.classList.remove("loading");
+          btnText.textContent = "送出報名";
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
